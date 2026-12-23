@@ -7,7 +7,7 @@
   if(ok()) return;
   window.__kcLocked=true;
   var de=document.documentElement; de.className+=" kc-lock";
-  var st=document.createElement("style"); st.textContent="html.kc-lock body{visibility:hidden!important}html.kc-lock{overflow:hidden}#kcg{position:fixed;inset:0;z-index:2147483647;background:#E9ECF0;color:#14181E;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'IBM Plex Sans',system-ui,sans-serif;visibility:visible}@media (prefers-color-scheme:dark){#kcg{background:#0A0D11;color:#E6E9ED}}#kcg form{width:min(360px,100%)}#kcg h1{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:34px;line-height:1.05;margin:0 0 6px}#kcg p{margin:0 0 16px;font-size:15px;opacity:.75}#kcg input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:0;border-radius:3px;background:rgba(127,127,127,.18);color:inherit;outline:none}#kcg input:focus{box-shadow:0 0 0 2px currentColor}#kcg button{margin-top:10px;width:100%;font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:13px;padding:12px;border:0;border-radius:3px;background:#14181E;color:#fff;cursor:pointer}@media (prefers-color-scheme:dark){#kcg button{background:#E6E9ED;color:#0A0D11}}#kcg .e{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:12px;color:#C0344B;min-height:18px;margin-top:8px}";
+  var st=document.createElement("style"); st.textContent="html.kc-lock body{visibility:hidden!important}html.kc-lock{overflow:hidden}#kcg{position:fixed;inset:0;z-index:2147483647;background:#E9ECF0;color:#14181E;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Times New Roman',Times,'Liberation Serif',serif;visibility:visible}@media (prefers-color-scheme:dark){#kcg{background:#0A0D11;color:#E6E9ED}}#kcg form{width:min(360px,100%)}#kcg h1{font-family:'EB Garamond',Garamond,Georgia,'Times New Roman',serif;font-weight:500;font-size:34px;line-height:1.05;margin:0 0 6px}#kcg p{margin:0 0 16px;font-size:15px;opacity:.75}#kcg input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:0;border-radius:3px;background:rgba(127,127,127,.18);color:inherit;outline:none}#kcg input:focus{box-shadow:0 0 0 2px currentColor}#kcg button{margin-top:10px;width:100%;font-family:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif;font-size:13px;padding:12px;border:0;border-radius:3px;background:#14181E;color:#fff;cursor:pointer}@media (prefers-color-scheme:dark){#kcg button{background:#E6E9ED;color:#0A0D11}}#kcg .e{font-family:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif;font-size:12px;color:#C0344B;min-height:18px;margin-top:8px}";
   (document.head||de).appendChild(st);
   function sha256(ascii){
     function rr(v,a){return (v>>>a)|(v<<(32-a));}
@@ -51,27 +51,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Come leggere questo speciale · Kiev Connection</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Roboto+Condensed:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 :root{--bg:#FFFFFF;--surface:#F4F6F9;--fg:#14181E;--muted:#5A6270;--line:#D3D7DE;
---c-M:#102A65;--c-D:#184695;--c-F:#2068C5;--c-T:#3E8FE0;--c-C:#4B9CDB;
---font-display:'Barlow Condensed','Roboto Condensed','Arial Narrow',sans-serif;--font-body:'IBM Plex Sans',system-ui,sans-serif;--font-data:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif}
+--c-M:#5A1015;--c-D:#861923;--c-F:#B3232F;--c-T:#D4504C;--c-C:#E67A70;
+--font-display:'EB Garamond',Garamond,Georgia,'Times New Roman',serif;--font-body:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif;--font-text:'Times New Roman',Times,'Liberation Serif',serif;--font-data:'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif}
 @media (prefers-color-scheme:dark){:root{--bg:#0E1217;--surface:#151A21;--fg:#E6E9ED;--muted:#9AA3B0;--line:#29303A;
---c-M:#B5C9F8;--c-D:#90B4F4;--c-F:#66A2F0;--c-T:#3C94EC;--c-C:#178DE8;color-scheme:dark}}
+--c-M:#F7C4BF;--c-D:#F29B94;--c-F:#EC746C;--c-T:#E5554D;--c-C:#DB3A33;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font-body);padding:28px max(16px,env(safe-area-inset-right)) 72px max(16px,env(safe-area-inset-left))}
 .w{max-width:860px;margin:0 auto}
 .eyebrow{font:12px var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .eyebrow a{color:inherit}
-h1{font:600 clamp(48px,8vw,88px)/1 var(--font-display);letter-spacing:-.01em;margin:10px 0 16px;text-wrap:balance}
+h1{font:500 clamp(48px,8vw,88px)/1 var(--font-display);letter-spacing:-.01em;margin:10px 0 16px;text-wrap:balance}
 .deck{font-size:19px;line-height:1.5;max-width:60ch;margin:0 0 8px}
-h2{font:600 clamp(32px,4.2vw,44px)/1.05 var(--font-display);margin:0 0 10px}
+h2{font:500 clamp(32px,4.2vw,44px)/1.05 var(--font-display);margin:0 0 10px}
 section{padding:34px 0 8px;margin-top:26px;background:linear-gradient(var(--line),var(--line)) top/100% 1px no-repeat}
 section p{max-width:64ch;margin:0 0 12px}
 .n{font:500 12px var(--font-data);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
 .steps a{display:block;background:var(--surface);padding:14px 14px 12px;border-radius:8px;text-decoration:none;color:inherit}
-.steps b{display:block;font:600 24px/1.1 var(--font-display);margin:4px 0 4px}
+.steps b{display:block;font:500 24px/1.1 var(--font-display);margin:4px 0 4px}
 .steps span{font:12px/1.4 var(--font-data);color:var(--muted)}
 .steps a:hover b{text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:16px 0}
@@ -87,9 +87,10 @@ kbd{font:500 12px var(--font-data);background:var(--surface);padding:2px 6px;bor
 /*RHYTHM*/
 :root{--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:72px;--lh-display:1.02;--lh-ui:1.45;--lh-lead:1.5;--lh-read:1.62}
 body{padding-top:28px;padding-bottom:64px}
-.deck{font-size:17px;line-height:var(--lh-lead);max-width:64ch}
-.art p,.card .art p{font-size:16px;line-height:var(--lh-read);margin:0 0 1em}
-.panel p,.chapter p{font-size:16px;line-height:var(--lh-read)}
+.deck{font-size:20px;line-height:1.42;max-width:60ch}
+.deck,.art p,.card .art p,.art li,.art blockquote,.panel p,.chapter p,.vn,section p,ul.l li{font-family:var(--font-text)}
+.art p,.card .art p{font-size:18px;line-height:1.55;margin:0 0 .9em}
+.panel p,.chapter p{font-size:18px;line-height:1.5}
 .card .art h3.cap{margin:var(--sp-7) 0 var(--sp-4);padding-top:var(--sp-4);line-height:1.05}
 .card .art h3.cap:first-of-type{margin-top:var(--sp-3)}
 .card .art .kcnum{margin:var(--sp-5) 0 var(--sp-6)}
@@ -134,6 +135,7 @@ body{padding-top:28px;padding-bottom:64px}
 <ul class="l">
 <li><b>Racconto a capitoli.</b> Nella pagina della mappa l’articolo ha sei capitoli, con un indice in alto che mostra a che punto sei.</li>
 <li><b>La mappa segue il testo.</b> Mentre scorri un paragrafo, sulla mappa restano evidenziate le persone citate. Su telefono questa funzione è disattivata.</li>
+<li><b>Schede persona.</b> Un clic su un nome, nel testo o sulla mappa, apre la scheda in una finestra sopra la pagina; la chiudi con la × o con Esc e resti dove eri.</li>
 <li><b>Ascolta.</b> Il pulsante legge il racconto ad alta voce; la voce dipende dal dispositivo.</li>
 <li><b>Nascondi la colonna.</b> Se vuoi solo la mappa, chiudi il testo a destra.</li>
 <li><b>Saltare l’articolo.</b> Nelle schede e nella mappa, «In questa pagina» porta direttamente a «Il racconto» o a «Fine pagina», dove ci sono gli approfondimenti.</li>
