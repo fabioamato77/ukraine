@@ -991,4 +991,58 @@ function go(){run()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 document.addEventListener('kc-unlock',function(){if(!t)t=requestAnimationFrame(run)});
 })();</script><!--/KK-->
+<script>
+/*KCIDX*/
+(function(){
+var path=(location.pathname.split('/').pop()||'index.html'),V=/colonna-unica/.test(path)?'-colonna-unica':'';
+function u(f){return f.replace(/^(kiev-connection|come-leggere)\.html$/,'$1'+V+'.html')}
+var T=[
+ {h:'Per cominciare',i:[['Introduzione','index.html','Il testo introduttivo e le fonti'],['Come leggere questo speciale','come-leggere.html','Cerchie, colori, simboli e cautele']]},
+ {h:'Il cuore dello speciale',i:[['La mappa e il racconto','kiev-connection.html','Le persone attorno al presidente, in sei capitoli']]},
+ {h:'Le inchieste',i:[['Midas','midas.html'],['Dynasty','dynasty.html'],['Forrest Gump','forrest-gump.html'],['Themis','themis.html'],['Cartagine','cartagine.html']]},
+ {h:'Approfondimenti',i:[['La guerra in Ucraina','guerra-ucraina.html','Mappa e cronologia'],['Verso l’Europa','verso-leuropa.html','Le tappe dell’adesione all’Ue'],['La Nabu',null,'In arrivo']]}
+];
+window.KCIDX=T;
+var CR={'index.html':null,'come-leggere.html':[['Come leggere']],'kiev-connection.html':[['La mappa e il racconto']],
+ 'midas.html':[['La mappa e il racconto','kiev-connection.html'],['Midas']],'dynasty.html':[['La mappa e il racconto','kiev-connection.html'],['Dynasty']],'forrest-gump.html':[['La mappa e il racconto','kiev-connection.html'],['Forrest Gump']],'themis.html':[['La mappa e il racconto','kiev-connection.html'],['Themis']],'cartagine.html':[['La mappa e il racconto','kiev-connection.html'],['Cartagine']],
+ 'guerra-ucraina.html':[['Approfondimenti'],['La guerra in Ucraina']],'verso-leuropa.html':[['Approfondimenti'],['Verso l’Europa']]};
+var base=path.replace(V+'.html','.html');
+var css=document.createElement('style');css.textContent=
+'.kcix-b{font:600 13px/1 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(20,24,30,.25);background:#fff;color:#14181E;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12)}'+
+'.kcix-b:hover{background:#14181E;color:#fff}.kcix-fab{position:fixed;top:10px;right:max(10px,env(safe-area-inset-right));z-index:900}'+
+'.kcix-b svg{width:14px;height:14px}'+
+'.kcix-o{position:fixed;inset:0;z-index:950;background:rgba(10,12,16,.55);display:none;align-items:flex-start;justify-content:flex-end;padding:12px;overscroll-behavior:contain}.kcix-o.on{display:flex}'+
+'.kcix-p{width:min(420px,100%);max-height:calc(100vh - 24px);overflow:auto;background:#fff;color:#14181E;border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.4);padding:22px 22px 18px;font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif}'+
+'.kcix-p h2{font:500 30px/1.1 "EB Garamond",Garamond,Georgia,serif;margin:0 0 4px}.kcix-p .s{font-size:13px;color:#5A6270;margin:0 0 14px}'+
+'.kcix-p h3{font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;font-weight:600;font-size:11px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:#B3232F;margin:18px 0 8px}'+
+'.kcix-p a,.kcix-p .na{display:block;text-decoration:none;color:#14181E;padding:9px 10px;border-radius:4px;font-size:15px;font-weight:600}.kcix-p a:hover{background:#F3E6E4}'+
+'.kcix-p a small,.kcix-p .na small{display:block;font-weight:400;font-size:12.5px;color:#5A6270;margin-top:3px}'+
+'.kcix-p a.cur{background:#F3E6E4;box-shadow:inset 3px 0 0 #B3232F}.kcix-p .na{color:#8A919C;font-weight:500}'+
+'.kcix-x{float:right;width:34px;height:34px;border:0;border-radius:50%;background:#F1F2F4;font-size:22px;line-height:1;cursor:pointer;color:#14181E;margin:-8px -8px 0 8px}'+
+'.kcbc{font:500 12px/1.4 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;color:#5A6270;padding:10px max(16px,env(safe-area-inset-left)) 0;max-width:1240px;margin:0 auto;padding-right:150px}.kcbc a{color:inherit;text-underline-offset:3px}.kcbc b{font-weight:600;color:#14181E}.kcbc i{font-style:normal;margin:0 6px;opacity:.6}'+
+'@media (prefers-color-scheme:dark){.kcbc{color:#9AA3B0}.kcbc b{color:#E6E9ED}}';
+document.head.appendChild(css);
+var ov=document.createElement('div');ov.className='kcix-o';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','Indice dello speciale');
+var h='<div class="kcix-p"><button class="kcix-x" type="button" aria-label="Chiudi">×</button><h2>Indice</h2><p class="s">Kiev Connection · Zelensky, scandalo a corte</p>';
+T.forEach(function(g){h+='<h3>'+g.h+'</h3>';g.i.forEach(function(x){var f=x[1]?u(x[1]):null;if(!f){h+='<span class="na">'+x[0]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span>';return}
+ h+='<a href="'+f+'"'+(x[1]===base?' class="cur" aria-current="page"':'')+'>'+x[0]+(x[2]?'<small>'+x[2]+'</small>':'')+'</a>'});});
+h+='</div>';ov.innerHTML=h;
+function open(){ov.classList.add('on');var c=ov.querySelector('.kcix-x');c&&c.focus()}function close(){ov.classList.remove('on')}
+ov.addEventListener('click',function(e){if(e.target===ov||e.target.closest('.kcix-x'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+var ico='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>';
+function init(){
+ document.body.appendChild(ov);
+ var host=document.getElementById('kcix-host');
+ var b=document.createElement('button');b.type='button';b.className='kcix-b'+(host?'':' kcix-fab');b.innerHTML=ico+'Indice';b.setAttribute('aria-haspopup','dialog');b.addEventListener('click',open);
+ if(host){host.appendChild(b)}else document.body.appendChild(b);
+ var c=CR[base];
+ if(c){var n=document.createElement('nav');n.className='kcbc';n.setAttribute('aria-label','Percorso');
+  var s='<a href="index.html">Speciale</a>';c.forEach(function(x,i){s+='<i>›</i>'+(x[1]?'<a href="'+u(x[1])+'">'+x[0]+'</a>':(i===c.length-1?'<b>'+x[0]+'</b>':x[0]))});n.innerHTML=s;
+  document.body.insertBefore(n,document.body.firstChild)}
+}
+if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
+})();
+/*/KCIDX*/
+</script>
 </body></html>
