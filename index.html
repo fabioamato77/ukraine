@@ -150,13 +150,17 @@ html:not(.js) .rv{opacity:1;transform:none}.rv.in{opacity:1;transform:none}
 footer{padding:64px 16px 40px;text-align:center;font:400 12px/1.5 var(--font-body);color:#C99D98}
 @media (max-width:640px){.bar nav a.sk{display:none}.bar .logo{height:24px}.sec{padding-top:44px}}
 @media (prefers-reduced-motion:reduce){.row{animation:none}.rv,.sub,.deck,.cta,.kick,.cue{transition:none}html{scroll-behavior:auto}}
-.ixg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.ixg h4{margin:0 0 8px}
+.ixg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ixg{gap:0 32px;align-items:start}
+.ixg h4{margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid #D3D7DE;letter-spacing:.12em;white-space:nowrap}
+.ixg h4:not(:first-child){margin-top:34px}
+.ixg a,.ixg .na{padding:12px 0;border-bottom:1px solid rgba(20,24,30,.08)}
+.ixg a:last-child,.ixg .na:last-child{border-bottom:0}
 .ixg a,.ixg .na{display:block;text-decoration:none;color:var(--ink);font:600 15px/1.25 var(--font-body);padding:8px 0}
 .ixg a small,.ixg .na small{display:block;font:400 12.5px/1.35 var(--font-body);color:#5A6270;margin-top:3px}
 .ixg a:hover{color:var(--red)}.ixg .na{color:#8A919C;font-weight:500}
 .ixg .sub2{margin-left:12px;padding-left:12px;box-shadow:inset 2px 0 0 #D3D7DE}
-@media (max-width:760px){.ixg{grid-template-columns:1fr}}
+@media (max-width:760px){.ixg{grid-template-columns:1fr}.ixg>div+div{margin-top:34px}}
 </style>
 </head>
 <body>
