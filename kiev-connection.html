@@ -943,7 +943,7 @@ function run(){tick=0;if(!active||!art||!document.body.contains(art))return;
   var nn=nav.querySelector('.an-n b'),tt=nav.querySelector('.an-t');var c=caps[cur];
   if(nn.textContent!==String(cur+1)){nn.textContent=cur+1;tt.textContent=c.lastChild.textContent}}
  // mappa che segue il testo
- if(!desk()||!svg||grid.classList.contains('collapsed')){clear();return}
+ if(!desk()||!svg||grid.classList.contains('collapsed')||document.querySelector('.chip[aria-pressed="true"]')){clear();return}
  if(y>30)engaged=true;if(y<=30)engaged=false;
  var ar2=art.getBoundingClientRect();
  if(!engaged||ar2.top>vh*.7||ar2.bottom<vh*.3){if(last!==null)clear();return}
