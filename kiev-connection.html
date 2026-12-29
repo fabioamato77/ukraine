@@ -941,7 +941,7 @@ function run(){tick=0;if(!active||!art||!document.body.contains(art))return;
   var ar=art.getBoundingClientRect(),end=ar.bottom;
   segs.forEach(function(b,i){var a=tops[i],z=i+1<tops.length?tops[i+1]:end,p=z>a?(ref-a)/(z-a):0;p=Math.max(0,Math.min(1,p));if(i<cur)p=1;b.style.setProperty('--p',p.toFixed(3));if(i===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
   var nn=nav.querySelector('.an-n b'),tt=nav.querySelector('.an-t');var c=caps[cur];
-  if(nn.textContent!==String(cur+1)){nn.textContent=cur+1;tt.textContent=c.lastChild.textContent}}
+  if(nn.textContent!==String(cur+1)){nn.textContent=cur+1;tt.textContent=c.textContent.replace((c.querySelector('small')||{textContent:''}).textContent,'')}}
  // mappa che segue il testo
  if(!desk()||!svg||grid.classList.contains('collapsed')||document.querySelector('.chip[aria-pressed="true"]')){clear();return}
  if(y>30)engaged=true;if(y<=30)engaged=false;
