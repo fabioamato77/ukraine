@@ -61,7 +61,11 @@
 .wrap .tab[aria-selected="true"]{border-bottom-color:var(--chipc,var(--fg)) !important}
 .wrap .chip[aria-pressed="true"]{border-color:transparent !important}
 
-.kcpc{position:absolute;top:276px;right:12px;z-index:1;margin:0;font-family:var(--font-data);font-size:10px;line-height:1.2;color:var(--muted);opacity:.85;text-align:right;pointer-events:none}@media (max-width:759px){.kcpc{top:246px}}
+.kcpc{position:absolute;top:276px;right:12px;z-index:1;margin:0;font-family:var(--font-data);font-size:10px;line-height:1.2;color:var(--muted);opacity:.85;text-align:right;pointer-events:none}@media (max-width:759px){.kcpc{top:64px;right:3px;writing-mode:vertical-rl;font-size:9.5px;line-height:1;opacity:.8}}
+#colbar{display:none}@media (max-width:759px){#colbar{display:flex;justify-content:flex-end;margin:4px 0 8px}#colbar .coltoggle{padding:9px 14px;font-size:12px}}
+.dh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}.dh h3{margin:0}
+.totop{display:inline-flex;align-items:center;gap:6px;font:600 12px/1 var(--font-data,'Helvetica Neue',Helvetica,Arial,sans-serif);color:#B3232F;background:#F7E7E5;border:0;border-radius:999px;padding:9px 14px;text-decoration:none;cursor:pointer}.totop:hover{background:#F0D4D0}.totop.ft{margin:14px 0 0}
+@media (prefers-color-scheme:dark){.totop{color:#EC746C;background:rgba(236,116,108,.14)}}
 </style></head><body>
 <span class="kcpc">Foto: Vadim Ghirda – AP/LaPresse</span>
 <title>Il signor Z. · Kiev Connection</title>
@@ -463,7 +467,7 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
       <div class="chartscroll"><svg id="chart" role="group" aria-label="Persone coinvolte, disposte in quattro cerchie attorno a Zelensky"></svg></div>
       <div class="stagebar" aria-label="Filtro per inchiesta">
         <div class="chips" id="chips"></div>
-        <div class="hintrow"><p class="hint">Seleziona un’inchiesta per isolare i suoi protagonisti, o un nome per aprirne la scheda.</p><button type="button" class="coltoggle" id="coltoggle" aria-controls="card" aria-expanded="true"><span class="lbl">Nascondi la colonna</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div class="hintrow"><p class="hint">Seleziona un’inchiesta per isolare i suoi protagonisti, o un nome per aprirne la scheda.</p><button type="button" class="coltoggle" id="coltoggle" aria-controls="card" aria-expanded="true"><span class="lbl">Nascondi il testo</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
       <div class="legend" id="legend"></div>
 
@@ -473,10 +477,11 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
 
   <figure class="kcph kcph2" data-fy="0.5"><img src="img/1482839d.jpg" width="1800" height="1200" alt="Una coppia nella stanza devastata di un appartamento, con i vetri a terra" decoding="async"><figcaption class="kcred">Foto: Francisco Seco – AP/LaPresse</figcaption></figure>
 <section class="dossier" id="approfondisci" aria-label="Approfondisci">
-    <h3>Tutti i nomi</h3>
+    <div class="dh"><h3>Tutti i nomi</h3><a class="totop" href="#" data-top>↑ Torna in alto</a></div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="tabpanel" id="tabpanel" role="tabpanel" tabindex="0"></div>
     <div id="pane-matrix" hidden><div class="tablewrap"><table id="matrix"></table></div></div>
+    <a class="totop ft" href="#" data-top>↑ Torna in alto</a>
   </section>
 
   
@@ -779,11 +784,14 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
   function setCol(open,persist){
     gridEl.classList.toggle('collapsed',!open);
     colBtn.setAttribute('aria-expanded',open?'true':'false');
-    colBtn.querySelector('.lbl').textContent=open?'Nascondi la colonna':'Mostra la colonna';
+    colBtn.querySelector('.lbl').textContent=open?'Nascondi il testo':'Mostra il testo';
     cardEl.setAttribute('aria-hidden',open?'false':'true');
     if(!open&&window.KCTTS)KCTTS.stop();
     if(persist){ try{ sessionStorage.setItem('kc_col',open?'1':'0'); }catch(e){} }
   }
+  /*TOTOP*/
+  [].forEach.call(document.querySelectorAll('[data-top]'),function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})})});
+  (function(){var cb=document.createElement('div');cb.id='colbar';gridEl.insertBefore(cb,cardEl);var hr=colBtn.parentElement,mq=matchMedia('(max-width:759px)');function place(){if(mq.matches)cb.appendChild(colBtn);else hr.appendChild(colBtn)}if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);place()})();
   colBtn.addEventListener('click',function(){ setCol(gridEl.classList.contains('collapsed'),true); });
   try{ if(sessionStorage.getItem('kc_col')==='0') setCol(false,false); }catch(e){}
   /*/COLTJS*/
@@ -969,7 +977,7 @@ var CFG=[[".ttl1","Пан З."],[".ttl2","таємниці вулиці Банк
 function rnd(t){var p=(t&&t!==t.toLowerCase())?UP:LO;return p.charAt(Math.floor(Math.random()*p.length))}
 function find(sel){if(sel==='MAIN'){var a=document.querySelectorAll('h1');for(var i=0;i<a.length;i++)if(!a[i].closest('#kcg'))return a[i];return null}
  var e=document.querySelector(sel);return e&&!e.closest('#kcg')?e:null}
-function prep(el,cyr){var orig=el.innerHTML,lat=el.textContent.replace(/\s+/g,' ').trim(),L=Array.from(lat),C=Array.from(cyr),n=Math.max(L.length,C.length);
+function prep(el,cyr){var tg=getComputedStyle(el).display==='inline'?el.parentElement:el,h0=tg.getBoundingClientRect().height;if(h0>0){tg._kl=(tg._kl||0)+1;tg.style.height=h0+'px'}var orig=el.innerHTML,lat=el.textContent.replace(/\s+/g,' ').trim(),L=Array.from(lat),C=Array.from(cyr),n=Math.max(L.length,C.length);
  el.classList.add('fb');el.setAttribute('aria-label',lat);el.textContent='';
  var cells=[],cur=null;
  for(var i=0;i<n;i++){var c=document.createElement('span');c.className='fbc';c.setAttribute('aria-hidden','true');var f=document.createElement('span');f.className='fbi';c.appendChild(f);
@@ -982,7 +990,7 @@ function prep(el,cyr){var orig=el.innerHTML,lat=el.textContent.replace(/\s+/g,' 
    o.f.animate([{transform:'rotateX(-90deg)',opacity:.25},{transform:'rotateX(0)',opacity:1}],{duration:80,easing:'ease-out'});
    if(!fin){k++;setTimeout(tick,70)}else{setTimeout(function(){o.c.classList.remove('on')},260)}}
   setTimeout(tick,t);last=Math.max(last,t+(steps+1)*70+300)});
- setTimeout(function(){el.innerHTML=orig;el.classList.remove('fb');el.removeAttribute('aria-label')},last+350)}}
+ setTimeout(function(){el.innerHTML=orig;el.classList.remove('fb');el.removeAttribute('aria-label');if(h0>0&&--tg._kl<=0)tg.style.height=''},last+350)}}
 var armed=false,preps=[],mo=null;
 function scan(){var all=true;CFG.forEach(function(c,i){if(done[i])return;var e=find(c[0]);if(e){done[i]=1;var pl=prep(e,c[1]);if(armed)setTimeout(pl,0);else preps.push(pl)}else all=false});if(all&&mo)mo.disconnect()}
 function play(){armed=true;preps.splice(0).forEach(function(p){p()})}
@@ -1015,11 +1023,12 @@ var RED="img/0b83c556.jpg",BLK="img/92e9db89.png",ASP=2.7586;
 var css=document.createElement('style');css.textContent=
 '.kclogo{display:block;width:var(--lw,168px);max-width:100%;margin:0 0 14px;text-align:center;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}'+
 '.kclogo.c{margin-left:auto;margin-right:auto}'+
+'header>.kclogo,.hero>.kclogo{margin-left:calc(20px - max(16px,calc((100vw - 1360px)/2)))}'+
 '.kcl-p{perspective:900px;width:100%;aspect-ratio:'+ASP+'}'+
 '.kcl-f{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.2,1)}'+
 '.kcl-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}'+
 '.kcl-f .kb{transform:rotateX(180deg)}'+
-'.top{flex-wrap:wrap}.top .kclogo{order:-1;margin-right:100%;flex:none}'+
+'.top{flex-wrap:wrap}.top .kclogo{order:-1;margin-right:100%;flex:none;margin-left:calc(20px - max(16px,calc((100vw - 1360px)/2)))}'+
 '.kcl-s{display:block;margin-top:8px;font-family:"EB Garamond",Garamond,Georgia,serif;font-style:italic;font-weight:400;line-height:1.1;white-space:nowrap;color:var(--fg,#14181E);text-align:center;overflow:visible}'+
 '@media (prefers-color-scheme:dark){.kcl-f .kb{filter:brightness(0) invert(.93)}}'+
 '@media (prefers-reduced-motion:reduce){.kcl-f{transition:none}}'+
@@ -1092,7 +1101,7 @@ var css=document.createElement('style');css.textContent=
 '.kcix-p a small,.kcix-p .na small{display:block;font-weight:400;font-size:12.5px;color:#5A6270;margin-top:3px}'+
 '.kcix-p a.cur{background:#F3E6E4;box-shadow:inset 3px 0 0 #B3232F}.kcix-p .na{color:#8A919C;font-weight:500}'+
 '.kcix-x{float:right;width:34px;height:34px;border:0;border-radius:50%;background:#F1F2F4;font-size:22px;line-height:1;cursor:pointer;color:#14181E;margin:-8px -8px 0 8px}'+
-'.kcbc{font:500 12px/1.4 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;color:#5A6270;padding:10px 0 0 max(16px,calc((100vw - 1360px)/2));margin:0 0 10px;padding-right:214px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:36px;display:flex;align-items:center;flex-wrap:nowrap}.kcbc>*{flex:none}.kcbc .ks{display:none}@media (max-width:640px){.kcbc{padding-right:160px;font-size:11.5px}.kcbc .kf{display:none}.kcbc .ks{display:inline}.kcbc i{margin:0 4px}}.kcbc a{color:inherit;text-underline-offset:3px}.kcbc b{font-weight:600;color:#14181E}.kcbc i{font-style:normal;margin:0 6px;opacity:.6}'+
+'.kcbc{font:500 12px/1.4 "Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;color:#5A6270;padding:10px 0 0 4px;margin:0 0 10px;padding-right:214px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:36px;display:flex;align-items:center;flex-wrap:nowrap}.kcbc>*{flex:none}.kcbc .ks{display:none}@media (max-width:640px){.kcbc{padding-right:160px;font-size:11.5px}.kcbc .kf{display:none}.kcbc .ks{display:inline}.kcbc i{margin:0 4px}}.kcbc a{color:inherit;text-underline-offset:3px}.kcbc b{font-weight:600;color:#14181E}.kcbc i{font-style:normal;margin:0 6px;opacity:.6}'+
 '@media (prefers-color-scheme:dark){.kcbc{color:#9AA3B0}.kcbc b{color:#E6E9ED}}'+
 /* tab di pagina */
 '.kct{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line,#D3D7DE);margin:0 0 16px;font-family:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif}.kct::-webkit-scrollbar{display:none}'+
