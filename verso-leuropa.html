@@ -247,7 +247,7 @@ html.pop-open{overflow:hidden}
 @media (max-width:759px){.mmf{height:430px}}
 /*/MINIMAP*/
 .kcpc{position:absolute;top:276px;right:12px;z-index:1;margin:0;font-family:var(--font-data);font-size:10px;line-height:1.2;color:var(--muted);opacity:.85;text-align:right;pointer-events:none}@media (max-width:759px){.kcpc{top:64px;right:3px;writing-mode:vertical-rl;font-size:9.5px;line-height:1;opacity:.8}}
-</style></head><body>
+.kcsign{max-width:1180px;margin:40px auto 0;padding:20px 16px 36px;border-top:1px solid rgba(128,128,128,.28);text-align:center;font:400 12.5px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--muted,#667085);box-sizing:border-box}.kcsign b{font-weight:600;color:var(--ink,inherit)}html.embed .kcsign{display:none !important}@media (max-width:560px){.kcsign span{display:block}.kcsign .kd{display:none}}</style></head><body>
 <span class="kcpc">Foto: Vadim Ghirda – AP/LaPresse</span>
 <div class="wrap hasart">
 <header>
@@ -646,4 +646,5 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape')hide() });
 document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.pl'); if(!a||pop.contains(a))return; var id=a.getAttribute('data-id'); if(!id){ var m=(a.getAttribute('href')||'').match(/kiev-connection[^#]*#(.+)$/); id=m&&decodeURIComponent(m[1]); } if(!id)return; e.preventDefault(); need(id); });
 })();
 /*/KCPOP*/</script>
+<div class="kcsign"><span>Coordinamento editoriale: <b>Edoardo Novella</b></span><span class="kd"> &nbsp;·&nbsp; </span><span>Progetto grafico a cura di <b>Fabio Amato</b></span></div>
 </body></html>
