@@ -61,7 +61,9 @@
 .wrap .tab[aria-selected="true"]{border-bottom-color:var(--chipc,var(--fg)) !important}
 .wrap .chip[aria-pressed="true"]{border-color:transparent !important}
 
+.kcpc{position:absolute;top:276px;right:12px;z-index:1;margin:0;font-family:var(--font-data);font-size:10px;line-height:1.2;color:var(--muted);opacity:.85;text-align:right;pointer-events:none}@media (max-width:759px){.kcpc{top:246px}}
 </style></head><body>
+<span class="kcpc">Foto: Vadim Ghirda – AP/LaPresse</span>
 <title>Il signor Z. · Kiev Connection</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -453,8 +455,7 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
     <div class="brand" role="img" aria-label="il Fatto Quotidiano"></div>
     <h1 class="ttl"><span class="ttl1">Il signor Z.</span><span class="ttl2">i segreti di via Bankova</span></h1>
     <p class="deck">Gli inizi in tv, le relazioni sempre più pericolose. Gli amici affaristi e le tangenti sull’energia atomica, i water d’oro, il riciclaggio con le banche. La cerchia di Zelensky finisce decimata dagli arresti. Quei “sacchi di soldi portati da persone collegate all’ufficio del presidente”.<span hidden><b id="nP"></b><b id="nMulti" hidden></b></span></p>
-<p class="hbyline">di <b>Marco Pasciuti</b></p>
-  <span class="kcred">Foto: Vadim Ghirda – AP/LaPresse</span></header>
+<p class="hbyline">di <b>Marco Pasciuti</b></p></header>
 
   <div id="kctabs"></div>
   <section class="grid">
@@ -692,7 +693,7 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
        +'<span class="badge"><svg width="18" height="18" viewBox="0 0 26 26" style="overflow:visible" aria-hidden="true">'+ringShape(p.st,13,13,11)+'<circle cx="13" cy="13" r="6" style="fill:var(--muted)"/></svg>'+esc(p.stx)+'</span></div>'+(p.why?'<p class="why"><b>Legame con la presidenza</b>'+esc(p.why)+'</p>':'')+(p.alias?'<p class="alias">'+esc(p.alias)+'</p>':'');
       p.inq.concat(p.link||[]).forEach(function(k){
         var ind=p.inq.indexOf(k)===-1;
-        h+='<div class="inq" style="--cc:var(--c-'+k+')"><div class="h"><i></i>'+INQ[k].name+' · '+INQ[k].when+(ind?' · legame indiretto':'')+'</div><p>'+esc(p.t[k])+'</p>'+(INQ[k].url?'<p><a class="dl" href="'+INQ[k].url+'">Apri l’infografica '+INQ[k].name+' →</a></p>':'')+'</div>';
+        h+='<div class="inq" style="--cc:var(--c-'+k+')"><div class="h"><i></i>'+INQ[k].name+' · '+INQ[k].when+(ind?' · legame indiretto':'')+'</div><p>'+esc(p.t[k])+'</p>'+(INQ[k].url&&INQ[k].url!==HOME?'<p><a class="dl" href="'+INQ[k].url+'">Apri l’infografica '+INQ[k].name+' →</a></p>':'')+'</div>';
       });
     }
     return h; }
@@ -733,7 +734,7 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
        +'<span class="badge"><svg width="18" height="18" viewBox="0 0 26 26" style="overflow:visible" aria-hidden="true">'+ringShape(p.st,13,13,11)+'<circle cx="13" cy="13" r="6" style="fill:var(--muted)"/></svg>'+esc(p.stx)+'</span></div>'+(p.why?'<p class="why"><b>Legame con la presidenza</b>'+esc(p.why)+'</p>':'')+(p.alias?'<p class="alias">'+esc(p.alias)+'</p>':'');
       p.inq.concat(p.link||[]).forEach(function(k){
         var ind=p.inq.indexOf(k)===-1;
-        h+='<div class="inq" style="--cc:var(--c-'+k+')"><div class="h"><i></i>'+INQ[k].name+' · '+INQ[k].when+(ind?' · legame indiretto':'')+'</div><p>'+esc(p.t[k])+'</p>'+(INQ[k].url?'<p><a class="dl" href="'+INQ[k].url+'">Apri l’infografica '+INQ[k].name+' →</a></p>':'')+'</div>';
+        h+='<div class="inq" style="--cc:var(--c-'+k+')"><div class="h"><i></i>'+INQ[k].name+' · '+INQ[k].when+(ind?' · legame indiretto':'')+'</div><p>'+esc(p.t[k])+'</p>'+(INQ[k].url&&INQ[k].url!==HOME?'<p><a class="dl" href="'+INQ[k].url+'">Apri l’infografica '+INQ[k].name+' →</a></p>':'')+'</div>';
       });
     }
     cardEl.innerHTML='<div class="ci"><button type="button" class="cardclose" aria-label="Torna al racconto" title="Torna al racconto">×</button>'+h+'</div>';
@@ -786,7 +787,7 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
   colBtn.addEventListener('click',function(){ setCol(gridEl.classList.contains('collapsed'),true); });
   try{ if(sessionStorage.getItem('kc_col')==='0') setCol(false,false); }catch(e){}
   /*/COLTJS*/
-  var EMB=/[?&]embed=1/.test(location.search);
+  var EMB=/[?&]embed=1/.test(location.search); var HOME=EMB?decodeURIComponent(location.hash.slice(1))+'.html':'';
   function select(id){ if(EMB){ sel=id; apply(); var h=buildPerson(); try{ parent.postMessage({kc:'person',id:id,html:h},'*'); }catch(e){} return; } sel=id; drawCard(); apply(); }
   if(EMB){ document.documentElement.classList.add('embed'); (function(){ function rep(){ try{ parent.postMessage({kc:'h',h:Math.ceil(document.querySelector('.stage').getBoundingClientRect().height)+2},'*'); }catch(e){} } addEventListener('load',function(){setTimeout(rep,200)}); addEventListener('resize',rep); if(window.ResizeObserver)new ResizeObserver(rep).observe(document.documentElement); setTimeout(rep,600); })(); addEventListener('message',function(e){ var d=e.data||{}; if(d.kc==='clear'){ sel=null; apply(); } else if(d.kc==='need'&&d.id){ select(d.id); } }); }
 
