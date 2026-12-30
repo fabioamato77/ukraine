@@ -629,4 +629,21 @@ if(document.body)init();else document.addEventListener('DOMContentLoaded',init);
 /*/KCIDX*/
 
 </script>
+<div aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><iframe class="mmf" src="kiev-connection.html?embed=1#verso-leuropa" title="Schede dei protagonisti" tabindex="-1" style="width:1px;height:1px"></iframe></div>
+<script>/*KCPOP*/
+(function(){
+var fr=document.querySelector('.mmf'); if(!fr) return;
+var pop=document.createElement('div'); pop.id='pop'; pop.className='pop'; pop.hidden=true; pop.setAttribute('role','dialog'); pop.setAttribute('aria-modal','true'); pop.setAttribute('aria-label','Scheda persona');
+pop.innerHTML='<div class="popbox"><button type="button" class="popclose" aria-label="Chiudi" title="Chiudi">×</button><div class="ci" id="popbody"></div></div>';
+document.body.appendChild(pop);
+var body=pop.querySelector('#popbody'),last=null;
+function show(html){ body.innerHTML=html; if(pop.hidden){ last=document.activeElement; pop.hidden=false; document.documentElement.classList.add('pop-open'); requestAnimationFrame(function(){pop.classList.add('on')}); setTimeout(function(){var c=pop.querySelector('.popclose'); if(c)c.focus({preventScroll:true})},40);} pop.querySelector('.popbox').scrollTop=0; }
+function hide(){ if(pop.hidden)return; pop.classList.remove('on'); pop.hidden=true; document.documentElement.classList.remove('pop-open'); try{fr.contentWindow.postMessage({kc:'clear'},'*')}catch(e){} try{ if(last&&last.focus)last.focus({preventScroll:true}) }catch(e){} }
+function need(id){ try{ fr.contentWindow.postMessage({kc:'need',id:id},'*') }catch(e){} }
+addEventListener('message',function(e){ var d=e.data||{}; if(e.source!==fr.contentWindow) return; if(d.kc==='person') show(d.html); else if(d.kc==='h') fr.style.height=Math.max(240,d.h)+'px'; });
+pop.addEventListener('click',function(e){ if(e.target.closest('.popclose')||e.target===pop){hide();return} var l=e.target.closest&&e.target.closest('a.pl[data-id]'); if(l){e.preventDefault();need(l.getAttribute('data-id'))} });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape')hide() });
+document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a.pl'); if(!a||pop.contains(a))return; var id=a.getAttribute('data-id'); if(!id){ var m=(a.getAttribute('href')||'').match(/kiev-connection[^#]*#(.+)$/); id=m&&decodeURIComponent(m[1]); } if(!id)return; e.preventDefault(); need(id); });
+})();
+/*/KCPOP*/</script>
 </body></html>
