@@ -792,7 +792,14 @@ h1.ttl .ttl2{display:block;font-size:.46em;font-weight:400;font-style:italic;lin
   /*TOTOP*/
   [].forEach.call(document.querySelectorAll('[data-top]'),function(a){a.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})})});
   (function(){var cb=document.createElement('div');cb.id='colbar';gridEl.insertBefore(cb,cardEl);var hr=colBtn.parentElement,mq=matchMedia('(max-width:759px)');function place(){if(mq.matches)cb.appendChild(colBtn);else hr.appendChild(colBtn)}if(mq.addEventListener)mq.addEventListener('change',place);else mq.addListener(place);place()})();
-  colBtn.addEventListener('click',function(){ setCol(gridEl.classList.contains('collapsed'),true); });
+  colBtn.addEventListener('click',function(){
+    var y0=colBtn.getBoundingClientRect().top,root=document.documentElement,sb=root.style.scrollBehavior;
+    root.style.scrollBehavior='auto';
+    setCol(gridEl.classList.contains('collapsed'),true);
+    var d=colBtn.getBoundingClientRect().top-y0;if(Math.abs(d)>1)window.scrollBy(0,d);
+    var g=gridEl.getBoundingClientRect();if(g.bottom<innerHeight*.6||g.top>innerHeight)window.scrollTo(0,Math.max(0,g.top+scrollY-70));
+    root.style.scrollBehavior=sb;
+  });
   try{ if(sessionStorage.getItem('kc_col')==='0') setCol(false,false); }catch(e){}
   /*/COLTJS*/
   var EMB=/[?&]embed=1/.test(location.search); var HOME=EMB?decodeURIComponent(location.hash.slice(1))+'.html':'';
